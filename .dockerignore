@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+media/
+staticfiles/
+.git/
+.vscode/
+*.sqlite3
