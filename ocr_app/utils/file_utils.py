@@ -15,6 +15,11 @@ def save_pdf(pdf_file):
     with open(pdf_path, 'wb+') as destination:
         for chunk in pdf_file.chunks():
             destination.write(chunk)
+    # Ensure the file is readable by all users
+    try:
+        os.chmod(pdf_path, 0o644)
+    except Exception as e:
+        print(f"Warning: Could not set file permissions for {pdf_path}: {e}")
     return pdf_path
 
 def pdf_to_images(pdf_path):
